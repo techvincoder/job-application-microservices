@@ -1,0 +1,35 @@
+spring.application.name=job-service
+server.port=8082
+
+# Database
+spring.datasource.url=jdbc:postgresql://localhost:5433/job
+spring.datasource.username=embarkx
+spring.datasource.password=embarkx
+
+# Optional: Same timezone fix to avoid future surprises
+spring.datasource.hikari.data-source-properties.options=-c TimeZone=Asia/Kolkata
+
+# JPA
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.database=POSTGRESQL
+
+
+#Eureka
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+
+#Zipkin
+management.tracing.sampling.probability=1.0
+
+#Spring Config 
+spring.config.import=optional:configserver:http://localhost:8080/
+#keeping it as optional because if the config server is not running then it will fetch the Local service configurations
+spring.profiles.active=dev
+
+
+
+#Actuator
+management.endpoints.web.exposure.include=health
+management.endpoint.health.show-details=true
