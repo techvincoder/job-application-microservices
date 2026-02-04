@@ -5,3 +5,4 @@
 **/*.class
 **/*.env
 **/application.yml
+.metadata/
